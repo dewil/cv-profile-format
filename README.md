@@ -1,4 +1,4 @@
-# Цифровой профиль 2.0 · CV Profile
+# Цифровой профиль соискателя 2.0 · Job Seeker Digital Profile
 
 **Один файл с опытом человека, несколько резюме для разных вакансий.** Работодатель, даты и достижения записываются один раз. В каждом резюме можно выбрать свои примеры, должность и рассказ о себе.
 
@@ -35,4 +35,4 @@ python3 -m unittest discover -s tests -v
 
 ## For implementers
 
-CV Profile 2.0 is a portable JSON format for one person's work history and multiple tailored résumés. The on-disk discriminator is `"format": "cv-profile", "version": 2`. Start with [the examples](examples/), run the schema and the cross-reference checks, then verify round-trip preservation. Never treat a full profile as a public résumé. Documentation is licensed under CC BY 4.0. Code, schema and fictional examples in this package are available under 0BSD. The editor itself is outside the scope of these licences.
+Job Seeker Digital Profile 2.0 is a portable JSON format for one person's work history and multiple tailored résumés. The on-disk discriminator is `"format": "cv-profile", "version": 2`. Start with [the examples](examples/), run the schema and the cross-reference checks, then verify round-trip preservation. Never treat a full profile as a public résumé. Documentation is licensed under CC BY 4.0. Code, schema and fictional examples in this package are available under 0BSD. The editor itself is outside the scope of these licences.

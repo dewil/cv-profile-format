@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "Цифровой профиль 2.0 / CV Profile 2.0",
+  "title": "Цифровой профиль соискателя 2.0 / Job Seeker Digital Profile 2.0",
   "description": "Обмен профилем версии 2. После структурной проверки проверьте связи и периоды по SPECIFICATION.md.",
   "type": "object",
   "required": [
