@@ -1,0 +1,16 @@
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+.DS_Store
+*.pdf
+*.docx
+*.eml
+*.zip
+*.env
+.env*
+*.json
+!schema/*.schema.json
+!examples/minimal.json
+!examples/retail.json
+!examples/extensions.json

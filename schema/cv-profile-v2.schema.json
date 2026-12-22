@@ -1,0 +1,351 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Цифровой профиль 2.0 / CV Profile 2.0",
+  "description": "Обмен профилем версии 2. После структурной проверки проверьте связи и периоды по SPECIFICATION.md.",
+  "type": "object",
+  "required": [
+    "format",
+    "version",
+    "profile"
+  ],
+  "properties": {
+    "format": {
+      "description": "Идентификатор формата обмена.",
+      "const": "cv-profile"
+    },
+    "version": {
+      "description": "Версия формата. Поддерживается только версия 2.",
+      "const": 2
+    },
+    "profile": {
+      "$ref": "#/$defs/profile"
+    }
+  },
+  "additionalProperties": true,
+  "$defs": {
+    "id": {
+      "description": "Идентификатор длиной от 1 до 80 символов: латинские буквы, цифры, подчёркивание и дефис.",
+      "type": "string",
+      "pattern": "^[a-zA-Z0-9_-]{1,80}(?![\\s\\S])"
+    },
+    "nonBlankString": {
+      "description": "Строка, содержащая хотя бы один непробельный символ.",
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "stringArray": {
+      "description": "Массив строк.",
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "uniqueIdArray": {
+      "description": "Массив идентификаторов без повторов внутри массива.",
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/id"
+      },
+      "uniqueItems": true
+    },
+    "profile": {
+      "description": "Содержимое цифрового профиля.",
+      "type": "object",
+      "required": [
+        "owner",
+        "views",
+        "rows",
+        "variants",
+        "activeVariant"
+      ],
+      "properties": {
+        "owner": {
+          "description": "Владелец профиля.",
+          "type": "string"
+        },
+        "position": {
+          "description": "Должность. Если поле отсутствует, редактор использует пустую строку.",
+          "type": "string"
+        },
+        "contacts": {
+          "description": "Контактные сведения. Если поле отсутствует, редактор использует пустую строку.",
+          "type": "string"
+        },
+        "about": {
+          "description": "Сведения о себе. Если поле отсутствует, редактор использует пустую строку.",
+          "type": "string"
+        },
+        "education": {
+          "description": "Образование. Если поле отсутствует, редактор использует пустую строку.",
+          "type": "string"
+        },
+        "photo": {
+          "description": "Необязательная фотография JPEG в виде data URL с кодировкой Base64, не длиннее 1 500 000 символов.",
+          "type": "string",
+          "maxLength": 1500000,
+          "pattern": "^data:image/jpeg;base64,/9j/[A-Za-z0-9+/]+=*(?![\\s\\S])"
+        },
+        "skills": {
+          "description": "Необязательный перечень навыков.",
+          "$ref": "#/$defs/stringArray"
+        },
+        "views": {
+          "description": "Имена фильтров редактора. Не путать с вариантами резюме.",
+          "$ref": "#/$defs/stringArray"
+        },
+        "rows": {
+          "description": "Записи об опыте и проектах.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/row"
+          }
+        },
+        "variants": {
+          "description": "Варианты резюме. Необходим хотя бы один.",
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/variant"
+          }
+        },
+        "activeVariant": {
+          "description": "Идентификатор активного варианта резюме.",
+          "$ref": "#/$defs/id"
+        }
+      },
+      "additionalProperties": true
+    },
+    "row": {
+      "description": "Запись об опыте или проекте.",
+      "type": "object",
+      "required": [
+        "uid",
+        "name",
+        "when",
+        "role",
+        "problem",
+        "decision",
+        "result",
+        "proof",
+        "tags",
+        "views",
+        "private",
+        "check",
+        "achievements"
+      ],
+      "properties": {
+        "uid": {
+          "description": "Идентификатор записи и её исходного примера из решения и результата.",
+          "$ref": "#/$defs/id"
+        },
+        "name": {
+          "description": "Непустое название записи.",
+          "$ref": "#/$defs/nonBlankString"
+        },
+        "when": {
+          "description": "Текстовое обозначение времени или периода.",
+          "type": "string"
+        },
+        "role": {
+          "description": "Роль.",
+          "type": "string"
+        },
+        "problem": {
+          "description": "Задача или проблема.",
+          "type": "string"
+        },
+        "decision": {
+          "description": "Принятое решение.",
+          "type": "string"
+        },
+        "result": {
+          "description": "Результат.",
+          "type": "string"
+        },
+        "proof": {
+          "description": "Подтверждение результата.",
+          "type": "string"
+        },
+        "tags": {
+          "description": "Метки записи.",
+          "$ref": "#/$defs/stringArray"
+        },
+        "views": {
+          "description": "Представления, связанные с записью.",
+          "$ref": "#/$defs/stringArray"
+        },
+        "private": {
+          "description": "Признак закрытой записи.",
+          "type": "boolean"
+        },
+        "check": {
+          "description": "Признак записи, требующей проверки.",
+          "type": "boolean"
+        },
+        "rank": {
+          "description": "Необязательные целочисленные ранги в безопасном диапазоне целых чисел JavaScript. Допускается null.",
+          "type": [
+            "object",
+            "null"
+          ],
+          "additionalProperties": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          }
+        },
+        "period": {
+          "description": "Необязательный структурированный период.",
+          "$ref": "#/$defs/period"
+        },
+        "achievements": {
+          "description": "Дополнительные примеры достижений.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/achievement"
+          }
+        }
+      },
+      "additionalProperties": true
+    },
+    "achievement": {
+      "description": "Дополнительный пример достижения.",
+      "type": "object",
+      "required": [
+        "id",
+        "text"
+      ],
+      "properties": {
+        "id": {
+          "description": "Собственный идентификатор примера.",
+          "$ref": "#/$defs/id"
+        },
+        "text": {
+          "description": "Непустой текст примера.",
+          "$ref": "#/$defs/nonBlankString"
+        }
+      },
+      "additionalProperties": true
+    },
+    "point": {
+      "description": "Год и, если известен, месяц. Неизвестный месяц обозначается null.",
+      "type": "object",
+      "required": [
+        "year",
+        "month"
+      ],
+      "properties": {
+        "year": {
+          "description": "Год.",
+          "type": "integer",
+          "minimum": 1000,
+          "maximum": 9999
+        },
+        "month": {
+          "description": "Номер месяца от 1 до 12 или null.",
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1,
+          "maximum": 12
+        }
+      },
+      "additionalProperties": true
+    },
+    "period": {
+      "description": "Период: у текущего end равен null, у завершённого end содержит дату окончания.",
+      "type": "object",
+      "required": [
+        "start",
+        "current",
+        "end"
+      ],
+      "properties": {
+        "start": {
+          "description": "Начало периода.",
+          "$ref": "#/$defs/point"
+        },
+        "current": {
+          "description": "Признак продолжающегося периода.",
+          "type": "boolean"
+        },
+        "end": {
+          "description": "Окончание периода или null для продолжающегося периода."
+        }
+      },
+      "oneOf": [
+        {
+          "properties": {
+            "current": {
+              "const": true
+            },
+            "end": {
+              "type": "null"
+            }
+          }
+        },
+        {
+          "properties": {
+            "current": {
+              "const": false
+            },
+            "end": {
+              "$ref": "#/$defs/point"
+            }
+          }
+        }
+      ],
+      "additionalProperties": true
+    },
+    "variant": {
+      "description": "Вариант резюме.",
+      "type": "object",
+      "required": [
+        "id",
+        "name",
+        "position",
+        "about",
+        "picks",
+        "photo",
+        "tags"
+      ],
+      "properties": {
+        "id": {
+          "description": "Идентификатор варианта.",
+          "$ref": "#/$defs/id"
+        },
+        "name": {
+          "description": "Непустое название варианта.",
+          "$ref": "#/$defs/nonBlankString"
+        },
+        "position": {
+          "description": "Должность в этом варианте.",
+          "type": "string"
+        },
+        "about": {
+          "description": "Сведения о себе в этом варианте.",
+          "type": "string"
+        },
+        "picks": {
+          "description": "Идентификаторы выбранных примеров.",
+          "$ref": "#/$defs/uniqueIdArray"
+        },
+        "photo": {
+          "description": "Признак включения фотографии.",
+          "type": "boolean"
+        },
+        "tags": {
+          "description": "Показывать ли навыки из подробно представленных записей.",
+          "type": "boolean"
+        },
+        "order": {
+          "description": "Необязательный порядок записей: пустой массив или идентификаторы всех записей. Полноту проверяет отдельный валидатор.",
+          "$ref": "#/$defs/uniqueIdArray"
+        }
+      },
+      "additionalProperties": true
+    }
+  },
+  "$comment": "SPDX-License-Identifier: 0BSD"
+}

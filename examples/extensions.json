@@ -1,0 +1,30 @@
+{
+  "format": "cv-profile",
+  "version": 2,
+  "profile": {
+    "owner": "",
+    "views": [],
+    "rows": [],
+    "variants": [
+      {
+        "id": "cv1",
+        "name": "Первое резюме",
+        "position": "",
+        "about": "",
+        "picks": [],
+        "photo": false,
+        "tags": false,
+        "org.example.note": "Пример дополнительного поля"
+      }
+    ],
+    "activeVariant": "cv1",
+    "position": "",
+    "contacts": "",
+    "about": "",
+    "education": "",
+    "org.example.language": "ru"
+  },
+  "org.example.transfer": {
+    "source": "sandbox"
+  }
+}

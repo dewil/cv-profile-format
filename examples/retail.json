@@ -1,0 +1,139 @@
+{
+  "format": "cv-profile",
+  "version": 2,
+  "profile": {
+    "owner": "Анна Примерова",
+    "views": [
+      "Торговля"
+    ],
+    "rows": [
+      {
+        "uid": "shop",
+        "name": "Учебный магазин",
+        "when": "Март 2022 — настоящее время",
+        "role": "Продавец",
+        "problem": "В обед не хватало сотрудников.",
+        "decision": "Координировала смену из четырёх продавцов и распределяла перерывы.",
+        "result": "В часы пик в зале всегда оставались два продавца.",
+        "proof": "Личная заметка. Сравнить смены по графику.",
+        "tags": [
+          "Организация смены",
+          "Работа с покупателями"
+        ],
+        "views": [
+          "Торговля"
+        ],
+        "private": false,
+        "check": false,
+        "achievements": [
+          {
+            "id": "training",
+            "text": "Научила двух новых сотрудников работать на кассе."
+          }
+        ],
+        "period": {
+          "start": {
+            "year": 2022,
+            "month": 3
+          },
+          "end": null,
+          "current": true
+        }
+      },
+      {
+        "uid": "cafe",
+        "name": "Учебное кафе",
+        "when": "2020 — 2022",
+        "role": "Кассир",
+        "problem": "",
+        "decision": "",
+        "result": "",
+        "proof": "",
+        "tags": [],
+        "views": [],
+        "private": false,
+        "check": false,
+        "achievements": [],
+        "period": {
+          "start": {
+            "year": 2020,
+            "month": null
+          },
+          "end": {
+            "year": 2022,
+            "month": null
+          },
+          "current": false
+        }
+      },
+      {
+        "uid": "hidden",
+        "name": "Личная заметка",
+        "when": "2021",
+        "role": "",
+        "problem": "",
+        "decision": "",
+        "result": "Сведения только для владельца.",
+        "proof": "",
+        "tags": [],
+        "views": [],
+        "private": true,
+        "check": false,
+        "achievements": []
+      },
+      {
+        "uid": "draft",
+        "name": "Непроверенный проект",
+        "when": "2020",
+        "role": "",
+        "problem": "",
+        "decision": "",
+        "result": "Вычитать до публикации.",
+        "proof": "",
+        "tags": [],
+        "views": [],
+        "private": false,
+        "check": true,
+        "achievements": []
+      }
+    ],
+    "variants": [
+      {
+        "id": "lead",
+        "name": "Руководство сменой",
+        "position": "Старший продавец",
+        "about": "Умею распределить работу на смене.",
+        "picks": [
+          "shop"
+        ],
+        "photo": false,
+        "tags": true
+      },
+      {
+        "id": "mentor",
+        "name": "Обучение",
+        "position": "Наставник продавцов",
+        "about": "Помогаю новым продавцам освоиться.",
+        "picks": [
+          "training"
+        ],
+        "photo": false,
+        "tags": false,
+        "order": [
+          "shop",
+          "cafe",
+          "hidden",
+          "draft"
+        ]
+      }
+    ],
+    "activeVariant": "lead",
+    "position": "",
+    "about": "",
+    "contacts": "anna@example.org",
+    "education": "Учебный колледж",
+    "skills": [
+      "Кассовая дисциплина"
+    ]
+  }
+}

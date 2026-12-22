@@ -1,0 +1,21 @@
+{
+  "format": "cv-profile",
+  "version": 2,
+  "profile": {
+    "owner": "",
+    "views": [],
+    "rows": [],
+    "variants": [
+      {
+        "id": "cv1",
+        "name": "Первое резюме",
+        "position": "",
+        "about": "",
+        "picks": [],
+        "photo": false,
+        "tags": false
+      }
+    ],
+    "activeVariant": "cv1"
+  }
+}
